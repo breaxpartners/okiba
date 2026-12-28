@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>手元のお金、どこに置くと何年後いくら？｜預金・国債・投資信託を物価込みで比べる</title>
+<meta name="description" content="10万〜500万円くらいの手元のお金を、預金・定期預金・個人向け国債・投資信託に置いた場合、1・3・5・10年後にいくらになりそうか。物価で目減りする分と値動きの幅も並べて見られる、無料の目安計算です。">
+<link rel="canonical" href="https://breaxpartners.github.io/okiba/">
+<meta property="og:title" content="手元のお金、どこに置くと何年後いくら？">
+<meta property="og:description" content="預金・国債・投資信託を、物価で目減りする分も含めて並べて見る。タップだけの目安計算。">
+<meta property="og:image" content="https://breaxpartners.github.io/okiba/ogp.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://breaxpartners.github.io/okiba/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"手元のお金、どこに置くと何年後いくら？","url":"https://breaxpartners.github.io/okiba/","image":"https://breaxpartners.github.io/okiba/ogp.png","applicationCategory":"FinanceApplication","operatingSystem":"Web","inLanguage":"ja","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"author":{"@type":"Person","name":"すげのん","url":"https://breaxpartners.github.io/"},"description":"預金・定期預金・個人向け国債・投資信託（資産クラス）に置いた場合の1・3・5・10年後の金額を、物価上昇による目減りも含めて並べる目安計算。"}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+/* --mint は塗り専用。上に載せる文字は --onmint（白はコントラスト不足） */
+:root{color-scheme:light;--bg:#eefaf6;--card:#fff;--ink:#1f3a34;--sub:#54706a;--mint:#2fbf9f;--onmint:#0d2b25;--mint2:#d6f5ec;--mintink:#0b7560;--sun2:#fff0c7;--loss:#c42f1c;--loss2:#ffe6e1;--line:#cfe8e0;--edge:#6d8a83;--cta:#17453b;--oncta:#fff;--focus:#1f6fd0}
+:root[data-theme=dark]{color-scheme:dark;--bg:#15241f;--card:#20342e;--ink:#eefaf6;--sub:#adc9c1;--mint2:#1c4a3f;--mintink:#6fe0c5;--sun2:#46401f;--loss:#ff9f8f;--loss2:#4f2a25;--line:#35504a;--edge:#86a79f;--cta:#2fbf9f;--oncta:#0d2b25;--focus:#8cc4ff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#15241f;--card:#20342e;--ink:#eefaf6;--sub:#adc9c1;--mint2:#1c4a3f;--mintink:#6fe0c5;--sun2:#46401f;--loss:#ff9f8f;--loss2:#4f2a25;--line:#35504a;--edge:#86a79f;--cta:#2fbf9f;--oncta:#0d2b25;--focus:#8cc4ff}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.7 "Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Sans",system-ui,sans-serif;overflow-wrap:anywhere}
+button,input{font:inherit;color:inherit}
+a{color:var(--mintink)}
+button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.app{max-width:560px;margin:0 auto;padding:16px 16px 32px}
+.screen{display:none}
+.screen.on{display:block;animation:in .3s ease}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.screen.on{animation:none}}
+h1,h2,h3,p{margin:0}
+.hero,.res-head{background:var(--mint);color:var(--onmint);border-radius:28px;padding:24px 20px}
+.asof{display:inline-block;background:#fff;color:#0d2b25;font-weight:700;border-radius:99px;padding:3px 12px;font-size:13px}
+.hero h1{font-weight:900;font-size:clamp(27px,8vw,40px);line-height:1.3;margin:14px 0 8px}
+.hero h1 em{font-style:normal;background:#ffc94d;padding:0 8px;border-radius:10px}
+.hero svg{display:block;width:100%;max-width:340px;margin:14px auto 0}
+.cta{display:block;width:100%;min-height:62px;border:0;border-radius:99px;background:var(--cta);color:var(--oncta);font-weight:900;font-size:20px;cursor:pointer;margin-top:18px}
+.note{font-size:13px;color:var(--sub);text-align:center;margin-top:10px}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.back{width:44px;height:44px;border-radius:50%;border:2px solid var(--edge);background:var(--card);cursor:pointer;font-size:20px;font-weight:900;flex:none}
+.prog{flex:1;height:10px;background:var(--line);border-radius:99px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--mint);border-radius:99px}
+.step{font-size:14px;color:var(--sub);font-weight:700}
+.qh{font-weight:900;font-size:clamp(23px,6.5vw,30px);line-height:1.35;margin:6px 0 4px;outline:0}
+.qs{color:var(--sub);margin-bottom:16px;font-size:15px}
+.opts{display:grid;gap:10px}
+.opts.g2{grid-template-columns:1fr 1fr}
+.opts button{min-height:58px;border-radius:18px;border:2px solid var(--edge);background:var(--card);font-weight:700;font-size:17px;line-height:1.4;cursor:pointer;padding:8px 16px;text-align:left}
+.opts.g2 button{text-align:center}
+.opts button small{display:block;font-size:13px;color:var(--sub);font-weight:500}
+.opts button[aria-pressed=true],.tabs button[aria-pressed=true]{background:var(--mint);border-color:var(--mint);color:var(--onmint)}
+.opts button[aria-pressed=true] small{color:var(--onmint)}
+.opts .wide{grid-column:1/-1}
+.other{background:var(--card);border-radius:20px;padding:16px;margin-top:14px}
+.other label{font-weight:700;display:block}
+.other .row{display:flex;align-items:center;gap:8px;margin-top:6px;font-weight:700}
+.other input{width:100%;min-height:52px;border:2px solid var(--edge);border-radius:14px;background:var(--bg);padding:0 14px;font-size:20px;font-weight:700}
+.other .row span{white-space:nowrap}
+.err{color:var(--loss);font-size:14px;font-weight:700;min-height:1.7em}
+.other .cta{margin-top:4px;min-height:54px;font-size:18px}
+.res-head h2{font-weight:900;font-size:clamp(21px,6vw,27px);line-height:1.4;margin:10px 0 4px}
+.res-head p{font-size:14px}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;position:sticky;top:0;background:var(--bg);padding:12px 0;z-index:2}
+.tabs button{min-height:48px;border:2px solid var(--edge);border-radius:99px;background:var(--card);font-weight:900;cursor:pointer;padding:0}
+.box{background:var(--card);border-radius:24px;padding:18px 16px;margin-top:14px}
+.box:first-child{margin-top:0}
+.box h3{font-weight:900;font-size:18px;line-height:1.4}
+.sub{font-size:13px;color:var(--sub);line-height:1.6}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.pair>div{background:var(--bg);border-radius:16px;padding:10px 12px}
+.pair>div.minus{background:var(--loss2)}
+.lab{font-size:12px;line-height:1.45;color:var(--sub);display:block}
+.big{display:block;font-weight:900;font-size:clamp(20px,6vw,26px);line-height:1.3;white-space:nowrap}
+.big small{font-size:.6em}
+.yen{display:block;font-size:12px;color:var(--sub);line-height:1.5}
+.diff{display:block;font-weight:700;font-size:13px;line-height:1.5;margin-top:4px;color:var(--mintink)}
+.neg{color:var(--loss)}
+.tri{display:grid;gap:8px;margin-top:10px}
+.tri>div{background:var(--bg);border-radius:16px;padding:10px 12px}
+.tri h4{margin:0;font-size:14px;font-weight:900}
+.tri h4 small{font-weight:500;color:var(--sub)}
+.tri .cols{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:2px}
+.tri .big{font-size:clamp(18px,5.4vw,22px)}
+.prob{background:var(--sun2);border-radius:14px;padding:8px 12px;margin-top:8px;font-size:14px;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.prob b{font-weight:900;font-size:18px;white-space:nowrap}
+.warn{font-size:13px;line-height:1.6;margin-top:10px;padding-left:1.4em;text-indent:-1.4em}
+.warn::before{content:"⚠︎ "}
+.base{font-size:13px;margin-top:6px;border-top:1px dashed var(--line);padding-top:8px}
+.chart{margin-top:12px;display:grid;gap:12px}
+.cr .cl{display:flex;justify-content:space-between;gap:8px;font-size:13px;line-height:1.4;font-weight:700;align-items:end}
+.cr .cl b{white-space:nowrap;font-weight:900}
+.track{position:relative;height:18px;margin-top:3px;background:var(--bg);border-radius:4px}
+.track .bar{position:absolute;left:0;top:0;bottom:0;background:var(--mint);border-radius:0 4px 4px 0}
+.track .rng{position:absolute;top:7px;height:4px;background:var(--mintink);border-radius:2px}
+.track .dot{position:absolute;top:2px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--mintink);border:2px solid var(--card)}
+.track .ref{position:absolute;top:-3px;bottom:-3px;width:0;border-left:2px dashed var(--ink)}
+.say{background:var(--sun2);border-radius:18px;padding:12px 14px;margin-top:10px;font-size:15px}
+.tog{display:flex;align-items:center;gap:10px;min-height:48px;font-weight:700;cursor:pointer}
+.tog input{width:24px;height:24px;accent-color:var(--mint);flex:none}
+.share{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+.sbtn{min-height:56px;border-radius:99px;border:0;font-weight:900;font-size:16px;display:flex;align-items:center;justify-content:center;text-decoration:none;cursor:pointer}
+.sx{background:#111;color:#fff;border:2px solid #86a79f}.sl{background:#06c755;color:#06240f}.si{background:#ffc94d;color:#3a2a24;grid-column:1/-1}
+#prev{width:100%;border-radius:18px;margin-top:12px;display:none}
+.again{display:block;margin:14px auto 0;background:none;border:0;color:var(--sub);text-decoration:underline;min-height:44px;cursor:pointer}
+details{margin-top:14px;font-size:14px;background:var(--card);border-radius:24px;padding:4px 16px}
+summary{cursor:pointer;min-height:52px;display:flex;align-items:center;font-weight:900;font-size:16px}
+summary::after{content:"＋";margin-left:auto}
+details[open] summary::after{content:"−"}
+details h4{margin:14px 0 4px;font-size:15px}
+details ul{margin:0 0 12px;padding-left:1.2em}
+details li{margin-bottom:6px}
+.legal{font-size:13px;color:var(--sub);margin-top:14px;line-height:1.7}
+footer{max-width:560px;margin:0 auto;padding:0 16px 40px;font-size:14px;text-align:center}
+footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 6px}
+</style>
+</head>
+<body>
+<main class="app">
+<section class="screen on" id="s0">
+<div class="hero">
+<span class="asof" data-asof>金利は2026年12月時点</span>
+<h1>手元のお金、<br>どこに置くと<br><em>何年後いくら？</em></h1>
+<p>物価で目減りする分も含めて比べます</p>
+<svg viewBox="0 0 340 120" aria-hidden="true">
+<g stroke="#0d2b25" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+<path d="M20 52 L62 26 L104 52 Z" fill="#fff"/><path d="M28 52 V92 M48 52 V92 M76 52 V92 M96 52 V92 M18 95 H106" fill="none"/>
+<rect x="130" y="34" width="80" height="60" rx="8" fill="#fff"/><path d="M144 52 H196 M144 66 H182" fill="none"/><circle cx="192" cy="80" r="8" fill="#ffc94d"/>
+<path d="M236 96 V32 M236 96 H322" fill="none"/><path d="M244 82 L262 64 L276 74 L294 46 L306 56 L318 32" fill="none" stroke="#fff" stroke-width="6"/>
+</g></svg>
+</div>
+<button class="cta" type="button" id="start">はじめる</button>
+<p class="note">入力はこの画面の中だけ。どこにも送りません</p>
+<p class="err" id="loadErr" role="alert" style="text-align:center"></p>
+<p class="legal">一般的な情報をもとにした目安の計算です。投資の助言ではなく、将来の金額を保証するものでもありません。</p>
+</section>
+
+<section class="screen" id="s1"></section>
+
+<section class="screen" id="s2">
+<div class="res-head">
+<span class="asof" data-asof>金利は2026年12月時点</span>
+<h2 id="rTitle" tabindex="-1" style="outline:0"></h2>
+<p id="rCond"></p>
+</div>
+<div class="tabs" id="tabs" role="group" aria-label="何年後を見るか"></div>
+<div id="cards"></div>
+<p class="sub" style="margin-top:10px">並びは、元本割れのしにくさをもとに固定しています。順位ではありません。</p>
+<div class="box">
+<h3>今のお金に換算した価値</h3>
+<p class="sub" id="cSub"></p>
+<div class="chart" id="chart"></div>
+<p class="sub" style="margin-top:12px">点線：元の金額。投資信託は、線が「悪いとき〜良いとき」の幅、点が「ふつう」です。</p>
+</div>
+<p class="say">使う時期が近いお金ほど、値動きの影響を受けやすくなります。悪いときの金額も見て考えてください。</p>
+<p class="say" id="infSay"></p>
+<div class="box">
+<h3>結果を残す・伝える</h3>
+<label class="tog"><input type="checkbox" id="withAmt"><span>自分の金額を入れる</span></label>
+<p class="sub">オフのときは、100万円を置いた場合の数字で画像を作ります。</p>
+<div class="share">
+<button class="sbtn si" type="button" id="imgBtn">結果を画像にする</button>
+<a class="sbtn sx" id="xLink" target="_blank" rel="noopener">Xでシェア</a>
+<a class="sbtn sl" id="lLink" target="_blank" rel="noopener">LINEで送る</a>
+</div>
+<img id="prev" alt="結果の画像">
+<p class="note" id="dl" role="status"></p>
+</div>
+<details><summary>計算のしかた・前提・出典</summary><div id="how"></div></details>
+<p class="legal">一般的な情報をもとにした目安の計算です。投資の助言ではなく、特定の商品を勧めるものでもありません。将来の金額を保証しません。金利や制度は変わるため、実際に決める前に、各金融機関や財務省などの最新の情報を確かめてください。入力した内容はこの画面の中だけで計算し、どこにも送りません。</p>
+<button class="again" type="button" id="again">条件を変えてもう一度</button>
+</section>
+</main>
+<footer>
+<p><a href="https://breaxpartners.github.io/bukka/">わが家の値上がりチェック（まず値上がり額を知る）</a></p>
+<p><a href="https://breaxpartners.github.io/">ほかに作ったもの</a></p>
+</footer>
+
+<script id="core">
+/* 計算だけの部分。DOM に触らない（tests/calc.test.mjs からも読み込む） */
+const Calc=(()=>{
+ const Z10=1.2815515655446004; // 標準正規分布の上側10%点
+ const floorYen=v=>Math.floor(v+1e-6); // 浮動小数の誤差で1円落ちるのを防ぐ
+ // 標準正規分布の累積確率（Abramowitz-Stegun 26.2.17、誤差 1e-7 未満）
+ function cdf(x){
+  const t=1/(1+0.2316419*Math.abs(x));
+  const p=Math.exp(-x*x/2)/Math.sqrt(2*Math.PI)*t*(0.319381530+t*(-0.356563782+t*(1.781477937+t*(-1.821255978+t*1.330274429))));
+  return x>=0?1-p:p;
+ }
+ // 個人向け国債を n 年置くときの状況。満期で割り切れない年は中途換金になる
+ const jgbPlan=(term,n)=>({early:n%term!==0,renew:n>term,held:n%term||term});
+ function grow(p,amt,n,tax){
+  const k=1-tax;
+  if(p.kind==='deposit')return amt*Math.pow(1+p.rate*k,n);
+  if(p.kind==='tiered'){let b=amt;for(let i=0;i<n;i++)b+=(Math.min(b,p.cap)*p.rate+Math.max(b-p.cap,0)*p.overRate)*k;return b}
+  // 中途換金の差し引き＝直前2回分（1年分）の税引後利子 → 直前1年の利息が付かないのと同じ
+  if(p.kind==='jgb')return amt*Math.pow(1+p.rate*k,jgbPlan(p.term,n).early?n-1:n);
+  throw new Error('unknown kind: '+p.kind);
+ }
+ // mean は1年の期待リターン（算術平均）、sd は1年の標準偏差。対数正規分布に直す
+ function fund(p,amt,n,tax,nisa){
+  if(!(typeof p.mean==='number'&&typeof p.sd==='number'))throw new Error('fund assumption missing: '+p.id);
+  const s2=Math.log(1+(p.sd/(1+p.mean))**2),m=(Math.log(1+p.mean)-s2/2+Math.log(1-p.fee))*n,s=Math.sqrt(s2*n);
+  const at=z=>{const v=amt*Math.exp(m+z*s);return !nisa&&v>amt?amt+(v-amt)*(1-tax):v};
+  return{low:at(-Z10),mid:at(0),high:at(Z10),loss:cdf(-m/s)};
+ }
+ const deflate=(v,inf,n)=>v/Math.pow(1+inf,n);
+ function pack(v,amt,inf,n){
+  const nominal=floorYen(v),real=floorYen(deflate(v,inf,n));
+  return{nominal,gain:nominal-amt,real,realGain:real-amt};
+ }
+ function run(data,{amount,inflation,nisa},n){
+  return data.products.map(p=>{
+   if(p.kind!=='fund')return{p,mid:pack(grow(p,amount,n,data.taxRate),amount,inflation,n)};
+   const f=fund(p,amount,n,data.taxRate,nisa),k=v=>pack(v,amount,inflation,n);
+   return{p,low:k(f.low),mid:k(f.mid),high:k(f.high),loss:f.loss};
+  });
+ }
+ return{run,grow,fund,deflate,jgbPlan,cdf,floorYen};
+})();
+</script>
+<script>
+{
+const SELF='https://breaxpartners.github.io/okiba/',YEARS=[1,3,5,10];
+const $=id=>document.getElementById(id);
+const yen=v=>Math.abs(v).toLocaleString('ja-JP')+'円';
+const sign=v=>v>0?'+':v<0?'−':'±';
+const manN=v=>(Math.abs(v)/10000).toLocaleString('ja-JP',{minimumFractionDigits:1,maximumFractionDigits:1});
+const man=v=>manN(v)+'万円';
+const amtLabel=v=>(v/10000).toLocaleString('ja-JP')+'万円';
+const pct=r=>'年'+(+(r*100).toFixed(2))+'%';
+const track=(name,title)=>{try{window.goatcounter&&window.goatcounter.count({path:name,title,event:true})}catch(_){}};
+const S={amount:null,when:null,base:null,inflation:null,nisa:null};
+let D=null,cur=0,year=5,custom=false;
+const ready=fetch('data.json').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(d=>{
+ D=d;S.inflation=d.inflation.default;S.nisa=true;
+ document.querySelectorAll('[data-asof]').forEach(e=>e.textContent=`金利は${d.ratesAsOf}時点`);
+});
+ready.catch(()=>{});
+const QS=[
+ {k:'amount',h:'いくら置きますか？',s:'手元にあって、置き場所を考えたい金額',g:1,o:()=>[10,30,50,100,300,500].map(v=>[v*10000,v+'万円']).concat([['other','その他（金額を入力）']])},
+ {k:'when',h:'いつ使う予定ですか？',s:'結果で最初に表示する年数に使います',o:()=>[['1','1年以内'],['3','1〜3年後'],['5','3〜5年後'],['10','5〜10年後'],['10+','10年以上先・未定']]},
+ {k:'base',h:'今、どこに置いていますか？',s:'結果で差を見るための基準に使います',o:()=>[['bank','大手銀行の普通預金'],['net','ネット銀行の普通預金'],['time','定期預金'],['none','決めていない']]},
+ {k:'inflation',h:'物価は、どのくらい上がる前提にしますか？',s:'将来の物価は誰にもわかりません。変えて見くらべることもできます',o:()=>D.inflation.options.map(o=>[o.rate,o.label,o.note])},
+ {k:'nisa',h:'投資信託の利益に、税金をかけない計算にしますか？',s:'NISAとは：投資で得た利益に税金がかからない国の制度です（年間の上限額あり）',o:()=>[[true,'はい','NISAを使う想定'],[false,'いいえ','利益に20.315%の税をかける']]}];
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));window.scrollTo(0,0)}
+function drawQ(){
+ const q=QS[cur],o=q.o(),isC=q.k==='amount'&&custom;
+ $('s1').innerHTML=`<div class="top"><button class="back" type="button" id="bk" aria-label="もどる">‹</button><div class="prog"><i style="width:${(cur+1)/QS.length*100}%"></i></div><span class="step">${cur+1}/${QS.length}</span></div>
+<h2 class="qh" tabindex="-1">${q.h}</h2><p class="qs">${q.s}</p><div class="opts${q.g?' g2':''}">${o.map(([v,t,n],i)=>`<button type="button" data-i="${i}"${v==='other'?' class="wide"':''} aria-pressed="${isC?v==='other':S[q.k]===v}">${t}${n?`<small>${n}</small>`:''}</button>`).join('')}</div>`+
+ (isC?`<form class="other" id="oth" novalidate><label for="amtIn">金額（1万円単位・1億円まで）</label><div class="row"><input id="amtIn" inputmode="numeric" autocomplete="off" maxlength="6" value="${S.amount?S.amount/10000:''}" aria-describedby="amtErr"><span>万円</span></div><p class="err" id="amtErr" role="alert"></p><button class="cta" type="submit">この金額で進む</button></form>`:'');
+ show('s1');(isC?$('amtIn'):document.querySelector('.qh')).focus({preventScroll:!isC});
+}
+function next(){if(cur<QS.length-1){cur++;drawQ()}else result()}
+document.addEventListener('submit',e=>{
+ if(e.target.id!=='oth')return;e.preventDefault();
+ const t=$('amtIn').value.normalize('NFKC').replace(/[,\s]/g,''),v=+t;
+ if(!/^\d+$/.test(t)||v<1||v>10000){$('amtErr').textContent='1〜10000の数字で入れてください';return}
+ S.amount=v*10000;next();
+});
+document.addEventListener('click',e=>{
+ const c=s=>e.target.closest(s);
+ if(c('#start')){track('okiba-start','はじめる');ready.then(()=>{cur=0;drawQ()},()=>{$('loadErr').textContent='データを読み込めませんでした。ページを開き直してください'});return}
+ if(c('#bk')){if(cur===0)show('s0');else{cur--;drawQ()}return}
+ if(c('#again')){cur=0;drawQ();return}
+ const t=c('#tabs button');if(t){year=+t.dataset.y;drawR();return}
+ const b=c('#s1 .opts button');
+ if(b){const q=QS[cur],v=q.o()[+b.dataset.i][0];
+  if(v==='other'){if(!custom){custom=true;S.amount=null}drawQ();return}
+  if(q.k==='amount')custom=false;
+  S[q.k]=v;next()}
+});
+function result(){year=parseInt(S.when,10);drawR();buildHow();show('s2');$('rTitle').focus({preventScroll:true});track('okiba-complete','結果表示')}
+function noteOf(p){
+ if(p.kind!=='jgb')return p.note;
+ const j=Calc.jgbPlan(p.term,year),v=p.variable?'利率は半年ごとに変わります。':'';
+ if(j.held===1&&j.early&&!j.renew)return v+'発行から1年間は換金できません。1年たってすぐ換金すると、直前2回分の利子相当額が差し引かれ、増える額はほぼありません';
+ if(j.early)return v+(j.renew?`満期のたびに同じ利率で買い直し、${year}年後に途中で換金する計算です。`:'満期前に換金する計算です。')+'直前2回分の利子相当額を差し引いています（発行から1年間は換金不可）';
+ return v+(j.renew?'満期のたびに同じ利率で買い直す計算です。':'満期まで持つ計算です。')+'発行から1年間は換金できません';
+}
+const big=v=>`<span class="big">${manN(v)}<small>万円</small></span><span class="yen">${yen(v)}</span>`;
+const diffR=v=>`<span class="diff${v<0?' neg':''}">元の金額との差<br>${sign(v)}${man(v)}${v<0?'（目減り）':''}</span>`;
+const diffN=v=>`<span class="diff${v<0?' neg':''}">${v<0?'減った額':'増えた額'}<br>${sign(v)}${man(v)}<br>${sign(v)}${yen(v)}</span>`;
+const pair=r=>`<div><span class="lab">${year}年後の金額（税引後）</span>${big(r.nominal)}${diffN(r.gain)}</div><div class="${r.realGain<0?'minus':''}"><span class="lab">今のお金に換算した価値</span>${big(r.real)}${diffR(r.realGain)}</div>`;
+function card(r,base){
+ const p=r.p;let h=`<article class="box"><h3>${p.name}</h3><p class="sub">${p.sub?p.sub+'・':''}${p.kind==='fund'?`期待リターン ${pct(p.mean)}・値動きの大きさ ${pct(p.sd)}`:pct(p.rate)+(p.kind==='tiered'?`（${amtLabel(p.cap)}まで）`:'')}</p>`;
+ if(p.kind==='fund'){
+  h+=`<div class="tri">${[['high','良いとき','上位10%'],['mid','ふつう','真ん中'],['low','悪いとき','下位10%']].map(([k,t,s])=>`<div><h4>${t} <small>${s}</small></h4><div class="cols"><div><span class="lab">${year}年後（${S.nisa?'税なし':'税引後'}）</span>${big(r[k].nominal)}${diffN(r[k].gain)}</div><div><span class="lab">今のお金に換算</span>${big(r[k].real)}${diffR(r[k].realGain)}</div></div></div>`).join('')}</div><p class="prob"><span>${year}年後に元本を下回る確率の目安</span><b>約${Math.round(r.loss*100)}%</b></p>`;
+ }else h+=`<div class="pair">${pair(r.mid)}</div>`;
+ h+=`<p class="warn">${noteOf(p)}</p>`;
+ if(base){const d=r.mid.nominal-base.mid.nominal;h+=`<p class="base">${p.id===base.p.id?'今の置き場所（比較の基準）':`今の置き場所（${base.p.name}）との差：${p.kind==='fund'?'ふつうのとき ':''}${sign(d)}${man(d)}`}</p>`}
+ return h+'</article>';
+}
+function drawR(){
+ const rs=Calc.run(D,S,year),base=rs.find(r=>r.p.id===S.base);
+ $('rTitle').textContent=`${amtLabel(S.amount)}を${year}年置くと`;
+ $('rCond').textContent=`物価は${pct(S.inflation)}ずつ上がる前提・${S.nisa?'投資信託は税金なし（NISA）':'投資信託の利益に税金あり'}`;
+ $('tabs').innerHTML=YEARS.map(y=>`<button type="button" data-y="${y}" aria-pressed="${y===year}">${y}年後</button>`).join('');
+ $('cards').innerHTML=rs.map(r=>card(r,base)).join('');
+ $('cSub').textContent=`${year}年後の金額から、物価が上がった分を引いた価値`;
+ const max=Math.max(S.amount,...rs.map(r=>(r.high||r.mid).real))*1.04,x=v=>(v/max*100).toFixed(2)+'%';
+ $('chart').innerHTML=rs.map(r=>`<div class="cr"><div class="cl"><span>${r.p.name}</span><b>${man(r.mid.real)}</b></div><div class="track" aria-hidden="true">${r.p.kind==='fund'?`<span class="rng" style="left:${x(r.low.real)};width:${x(r.high.real-r.low.real)}"></span><span class="dot" style="left:${x(r.mid.real)}"></span>`:`<span class="bar" style="width:${x(r.mid.real)}"></span>`}<span class="ref" style="left:${x(S.amount)}"></span></div>${r.p.kind==='fund'?`<span class="yen">${man(r.low.real)}〜${man(r.high.real)}</span>`:''}</div>`).join('');
+ $('infSay').textContent=`物価が${pct(S.inflation)}上がると、10年で今の100万円は約${Math.round(Calc.deflate(100,S.inflation,10))}万円分の価値になります。`;
+ $('prev').style.display='none';$('dl').textContent='';shareLinks();
+}
+function buildHow(){
+ const src=k=>{const s=D.sources[k];return`<a href="${s.url}" target="_blank" rel="noopener">${s.title}</a>（${s.retrievedAt.replaceAll('-','/')} 確認）`};
+ $('how').innerHTML=`<p>データの更新日：${D.updatedAt.replaceAll('-','/')}。どれも将来を保証するものではありません。</p>
+<h4>置き場所ごとの前提</h4><ul>${D.products.map(p=>`<li><b>${p.name}</b>：${p.basis}</li>`).join('')}</ul>
+<h4>計算のしかた</h4><ul>
+<li>預金・国債：利息から20.315%の税を引き、年1回の複利で近似しています。国債の利子は実際には半年ごとに受け取りますが、受け取った利子も同じ利率で増えるとみなした簡単な計算のため、実際より少し多めに出ることがあります。</li>
+<li>国債の中途換金：発行から1年間は換金できません。1年を過ぎて満期前に換金すると、直前2回分の利子（税引後相当）が差し引かれるため、計算でも差し引いています。</li>
+<li>投資信託：1年ごとの値動きが対数正規分布に従うとみなし、上位10%・真ん中・下位10%の金額と、元本を下回る確率を出しています。信託報酬として年${+(D.products.find(p=>p.kind==='fund').fee*100).toFixed(2)}%を引いています。実際の値動きは、この幅を超えることもあります。</li>
+<li>投資信託の税：「いいえ」を選んだときは、最後に売った利益に20.315%の税をかけます。「はい」のときは税をかけません。NISAには年間と生涯の上限額があり、上限を超える分は考えていません。</li>
+<li>投資信託の前提は、選んだ物価の上がり方が変わっても同じ数字を使っています。</li>
+<li>物価：選んだ割合で毎年上がる複利で計算します。今のお金に換算した価値＝将来の金額÷(1＋物価上昇率)の年数乗。</li>
+<li>円未満は切り捨て、万円は小数第1位までの表示です。</li></ul>
+<h4>物価</h4><p>${D.inflation.latest}。日銀の物価目標は2%です。</p>
+<h4>出典</h4><ul>${Object.keys(D.sources).map(k=>`<li>${src(k)}</li>`).join('')}</ul>`;
+}
+const withAmt=()=>$('withAmt').checked;
+function shareLinks(){
+ const t=(withAmt()?`${amtLabel(S.amount)}を${year}年置くといくら？\n預金・国債・投資信託を、物価で目減りする分も含めて並べてみた（目安の計算）`:'手元のお金、どこに置くと何年後いくら？\n預金・国債・投資信託を、物価で目減りする分も含めて並べてみた（目安の計算）');
+ $('xLink').href='https://x.com/intent/post?text='+encodeURIComponent(t+'\n')+'&url='+encodeURIComponent(SELF);
+ $('lLink').href='https://line.me/R/share?text='+encodeURIComponent(t+'\n'+SELF);
+}
+$('withAmt').addEventListener('change',()=>{shareLinks();$('prev').style.display='none';$('dl').textContent=''});
+['xLink','lLink'].forEach(i=>$(i).addEventListener('click',()=>track('okiba-share','シェア')));
+$('imgBtn').addEventListener('click',async()=>{
+ track('okiba-share','画像');
+ try{await Promise.all([500,700,900].map(w=>document.fonts.load(`${w} 30px "Zen Maru Gothic"`,'手元のお金')))}catch(_){}
+ const amt=withAmt()?S.amount:1000000,rs=Calc.run(D,{...S,amount:amt},year);
+ const c=document.createElement('canvas');c.width=1080;c.height=1350;
+ const g=c.getContext('2d'),F='"Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif';
+ const T=(s,x,y,w,z,col,al='left',mw)=>{g.font=`${w} ${z}px ${F}`;g.fillStyle=col;g.textAlign=al;g.fillText(s,x,y,mw)};
+ g.fillStyle='#2fbf9f';g.fillRect(0,0,1080,1350);
+ T('手元のお金、どこに置くと何年後いくら？',540,84,900,44,'#0d2b25','center',980);
+ T(`${withAmt()?'':'たとえば '}${amtLabel(amt)}を${year}年置くと`,540,158,900,54,'#0d2b25','center',980);
+ g.fillStyle='#fff';g.beginPath();g.roundRect(40,196,1000,960,44);g.fill();
+ T('置き場所',80,252,700,26,'#54706a');T(`${year}年後の金額`,740,252,700,26,'#54706a','right');T('今のお金に換算',1000,252,700,26,'#54706a','right');
+ let y=312;
+ for(const r of rs){
+  const f=r.p.kind==='fund';
+  T(r.p.name,80,y,700,30,'#1f3a34','left',430);
+  T(man(r.mid.nominal),740,y,900,34,'#1f3a34','right');
+  T(man(r.mid.real),1000,y,900,34,r.mid.realGain<0?'#c42f1c':'#0b7560','right');
+  if(f){T('ふつうのとき',80,y+38,500,24,'#54706a');T(`悪いとき ${man(r.low.nominal)}〜良いとき ${man(r.high.nominal)}`,1000,y+74,500,26,'#54706a','right');T(`元本を下回る確率の目安 約${Math.round(r.loss*100)}%`,1000,y+38,500,26,'#54706a','right')}
+  g.fillStyle='#cfe8e0';g.fillRect(80,y+(f?94:28),920,2);y+=f?146:86;
+ }
+ T(`物価${pct(S.inflation)}上昇の前提・税引後${S.nisa?'（投資信託は税金なし）':''}・赤は元の金額より目減り`,540,1136,500,24,'#54706a','center',920);
+ T(`金利は${D.ratesAsOf}時点。目安の計算で、将来を保証しません`,540,1218,700,30,'#0d2b25','center',980);
+ T('breaxpartners.github.io/okiba',540,1290,900,38,'#0d2b25','center');
+ $('prev').src=c.toDataURL('image/png');$('prev').style.display='block';
+ $('dl').textContent='画像を長押し（パソコンは右クリック）で保存できます';
+});
+}
+</script>
+<script data-goatcounter="https://breaxpartners.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
