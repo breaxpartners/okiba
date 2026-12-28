@@ -1,0 +1,181 @@
+{
+  "updatedAt": "2026-12-28",
+  "ratesAsOf": "2026年12月",
+  "taxRate": 0.20315,
+  "inflation": {
+    "default": 0.02,
+    "options": [
+      {
+        "rate": 0.01,
+        "label": "年1%",
+        "note": "ゆるやか"
+      },
+      {
+        "rate": 0.02,
+        "label": "年2%",
+        "note": "日銀の目標"
+      },
+      {
+        "rate": 0.025,
+        "label": "年2.5%",
+        "note": "直近の実績に近い"
+      }
+    ],
+    "latest": "2026年11月の消費者物価指数（全国・総合）は前年同月比 +2.5%、10月は +2.3%",
+    "sources": [
+      "cpi"
+    ]
+  },
+  "products": [
+    {
+      "id": "bank",
+      "kind": "deposit",
+      "name": "大手銀行の普通預金",
+      "rate": 0.005,
+      "note": "いつでも引き出せます。金利は途中で変わります",
+      "basis": "年0.5%がずっと続く想定。2027年2月から年0.6%に上がる予定は、計算に入れていません",
+      "sources": [
+        "bank"
+      ]
+    },
+    {
+      "id": "net",
+      "kind": "tiered",
+      "name": "ネット銀行の普通預金",
+      "sub": "条件付きの高い金利",
+      "rate": 0.012,
+      "cap": 1000000,
+      "overRate": 0.0075,
+      "note": "条件付きの金利です（給与受取などの条件や、金額の上限が付くことがあります）",
+      "basis": "2026年12月時点の高い金利の例。100万円までの部分は年1.2%、超えた部分は年0.75%で計算。金利や条件は銀行ごとに違い、2027年に入って変わる予定のところもあります",
+      "sources": [
+        "net"
+      ]
+    },
+    {
+      "id": "time",
+      "kind": "deposit",
+      "name": "定期預金",
+      "sub": "1年ものを毎年預け直す想定",
+      "rate": 0.007,
+      "note": "途中解約すると利息が下がります",
+      "basis": "大手銀行の1年もの・年0.70%で、毎年同じ金利で預け直す想定",
+      "sources": [
+        "time"
+      ]
+    },
+    {
+      "id": "jgb3",
+      "kind": "jgb",
+      "term": 3,
+      "name": "個人向け国債 固定3年",
+      "rate": 0.0192,
+      "basis": "2026年12月募集分・年1.92%。3年を超える期間は、満期のたびに同じ利率で買い直す想定",
+      "sources": [
+        "jgb3",
+        "jgbRule"
+      ]
+    },
+    {
+      "id": "jgb5",
+      "kind": "jgb",
+      "term": 5,
+      "name": "個人向け国債 固定5年",
+      "rate": 0.0216,
+      "basis": "2026年12月募集分・年2.16%。5年を超える期間は、満期に同じ利率で買い直す想定",
+      "sources": [
+        "jgb5",
+        "jgbRule"
+      ]
+    },
+    {
+      "id": "jgb10",
+      "kind": "jgb",
+      "term": 10,
+      "variable": true,
+      "name": "個人向け国債 変動10年",
+      "sub": "初回の利率がずっと続く場合の目安",
+      "rate": 0.0183,
+      "basis": "2026年12月募集分・初回の年1.83%が続く想定。実際の利率は半年ごとに変わります",
+      "sources": [
+        "jgb10",
+        "jgbRule"
+      ]
+    },
+    {
+      "id": "balance",
+      "kind": "fund",
+      "name": "投資信託：バランス型",
+      "sub": "債券と株式が半分ずつ（資産クラス）",
+      "mean": 0.054,
+      "sd": 0.1034,
+      "fee": 0.001,
+      "note": "値動きがあり、元本割れすることがあります",
+      "basis": "GPIF（年金積立金の運用機関）が2025年度からの運用計画で使った推計のうち、物価上昇率2%の「成長型経済移行・継続ケース」の値。国内債券・外国債券・国内株式・外国株式を4分の1ずつ持つ場合の期待リターン年5.4%、標準偏差10.34%。経済の前提によって期待リターンは年2.4%〜5.9%と幅があります",
+      "sources": [
+        "fund"
+      ]
+    },
+    {
+      "id": "world",
+      "kind": "fund",
+      "name": "投資信託：全世界株式",
+      "sub": "インデックス型（資産クラス）",
+      "mean": 0.076,
+      "sd": 0.2035,
+      "fee": 0.001,
+      "note": "値動きが大きく、元本割れすることがあります",
+      "basis": "GPIF（年金積立金の運用機関）が2025年度からの運用計画で使った推計のうち、物価上昇率2%の「成長型経済移行・継続ケース」の値。外国株式（日本を除く世界の株式・円ベース）の期待リターン年7.6%、標準偏差20.35%を、全世界株式の代わりに使っています。経済の前提によって期待リターンは年4.6%〜8.1%と幅があります",
+      "sources": [
+        "fund"
+      ]
+    }
+  ],
+  "sources": {
+    "bank": {
+      "title": "大手銀行の普通預金金利と日銀の政策金利（ニュース記事）",
+      "url": "https://www.watch.impress.co.jp/docs/news/2166191.html",
+      "retrievedAt": "2026-12-28"
+    },
+    "net": {
+      "title": "ネット銀行の普通預金金利の比較記事",
+      "url": "https://diamond.jp/zai/articles/-/50924",
+      "retrievedAt": "2026-12-28"
+    },
+    "time": {
+      "title": "定期預金の金利の比較記事（大手銀行の1年もの）",
+      "url": "https://limo.media/articles/-/149090",
+      "retrievedAt": "2026-12-28"
+    },
+    "jgb3": {
+      "title": "財務省 個人向け国債 固定3年 第199回の発行条件",
+      "url": "https://www.mof.go.jp/jgbs/individual/kojinmuke/main/issue/kotei3/No_199.html",
+      "retrievedAt": "2026-12-28"
+    },
+    "jgb5": {
+      "title": "財務省 個人向け国債 固定5年 第189回の発行条件",
+      "url": "https://www.mof.go.jp/jgbs/individual/kojinmuke/main/issue/kotei5/No_189.html",
+      "retrievedAt": "2026-12-28"
+    },
+    "jgb10": {
+      "title": "財務省 個人向け国債 変動10年 第201回の発行条件",
+      "url": "https://www.mof.go.jp/jgbs/individual/kojinmuke/main/issue/hendou10/No_201.html",
+      "retrievedAt": "2026-12-28"
+    },
+    "jgbRule": {
+      "title": "財務省 個人向け国債の商品概要（中途換金のルール）",
+      "url": "https://www.mof.go.jp/jgbs/individual/kojinmuke/main/outline/hendou/",
+      "retrievedAt": "2026-12-28"
+    },
+    "cpi": {
+      "title": "総務省 消費者物価指数（全国）2026年11月分",
+      "url": "https://www.stat.go.jp/data/cpi/sokuhou/tsuki/index-z.html",
+      "retrievedAt": "2026-12-28"
+    },
+    "fund": {
+      "title": "GPIF 第5期中期目標期間における基本ポートフォリオについて（詳細）",
+      "url": "https://www.gpif.go.jp/gpif/15324685gpif/5th_policy_asset_mix_details_jp.pdf",
+      "retrievedAt": "2026-12-28"
+    }
+  }
+}
