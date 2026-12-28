@@ -59,10 +59,24 @@ test('NISAなしは利益だけに課税し、損のときは変わらない', (
   assert.equal(b.low, a.low);
   assert.equal(b.loss, a.loss);
 });
+test('複利で与えた前提：真ん中が複利どおり、1年の標準偏差が sd、算術平均は約20.9%', () => {
+  const p = { id: 'c', kind: 'fund', compound: 0.1, sd: 0.55, fee: 0 };
+  near(Calc.fund(p, 1, 10, TAX, true).mid, 1.1 ** 10, 1e-9);
+  const f = Calc.fund(p, 1, 1, TAX, true);
+  const s = Math.log(f.high / f.mid) / 1.2815515655446;
+  const mean = 1.1 * Math.exp(s * s / 2);
+  near(mean, 1.209, 0.0005);
+  near(mean * Math.sqrt(Math.exp(s * s) - 1), 0.55, 1e-9);
+});
+test('NISAを選んでも暗号資産には税がかかる', () => {
+  const at = (nisa) => Calc.run(data, { amount: 1e6, inflation: 0.02, nisa }, 5);
+  assert.deepEqual(at(true)[8].high, at(false)[8].high);
+  assert.notDeepEqual(at(true)[7].high, at(false)[7].high);
+});
 test('主要な組み合わせで NaN・大小の逆転がない', () => {
   for (const amount of [1e5, 1e6, 5e6, 1e8]) for (const n of [1, 3, 5, 10]) for (const nisa of [true, false]) for (const { rate } of data.inflation.options) {
     const rs = Calc.run(data, { amount, inflation: rate, nisa }, n);
-    assert.equal(rs.length, 8);
+    assert.equal(rs.length, 9);
     for (const r of rs) {
       for (const x of [r.low, r.mid, r.high].filter(Boolean)) for (const v of Object.values(x)) assert.ok(Number.isSafeInteger(v));
       if (r.p.kind === 'fund') assert.ok(r.low.nominal < r.mid.nominal && r.mid.nominal < r.high.nominal && r.loss > 0 && r.loss < 1);
@@ -71,9 +85,9 @@ test('主要な組み合わせで NaN・大小の逆転がない', () => {
   }
 });
 test('data.json：前提に値と出典・取得日がそろっている', () => {
-  assert.deepEqual(data.products.map((p) => p.id), ['bank', 'net', 'time', 'jgb3', 'jgb5', 'jgb10', 'balance', 'world']);
+  assert.deepEqual(data.products.map((p) => p.id), ['bank', 'net', 'time', 'jgb3', 'jgb5', 'jgb10', 'balance', 'world', 'crypto']);
   for (const p of data.products) {
-    for (const k of p.kind === 'fund' ? ['mean', 'sd', 'fee'] : ['rate']) assert.equal(typeof p[k], 'number', `${p.id}.${k}`);
+    for (const k of p.kind === 'fund' ? [p.id === 'crypto' ? 'compound' : 'mean', 'sd', 'fee'] : ['rate']) assert.equal(typeof p[k], 'number', `${p.id}.${k}`);
     assert.ok(p.basis, p.id);
     for (const s of p.sources) assert.ok(data.sources[s], s);
   }
@@ -83,7 +97,7 @@ test('data.json：前提に値と出典・取得日がそろっている', () =>
   }
 });
 test('勧める言葉・順位の言葉・個別の名前が画面とデータにない', () => {
-  const ng = /おすすめ|オススメ|お勧め|一番|いちばん|買うべき|最適|ベスト|ランキング|三菱|三井|みずほ|りそな|ゆうちょ|楽天|ソニー|あおぞら|東京スター|eMAXIS|オルカン/;
+  const ng = /おすすめ|オススメ|お勧め|一番|いちばん|買うべき|最適|ベスト|ランキング|三菱|三井|みずほ|りそな|ゆうちょ|楽天|ソニー|あおぞら|東京スター|eMAXIS|オルカン|ビットコイン|イーサ|モルガン/;
   assert.doesNotMatch(html, ng);
   assert.doesNotMatch(JSON.stringify(data), ng);
 });

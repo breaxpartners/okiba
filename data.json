@@ -129,6 +129,26 @@
       "sources": [
         "fund"
       ]
+    },
+    {
+      "id": "crypto",
+      "kind": "fund",
+      "name": "暗号資産",
+      "sub": "代表的なもの（資産クラス）",
+      "compound": 0.1,
+      "sd": 0.55,
+      "fee": 0,
+      "noNisa": true,
+      "note": "価格の裏付けとなる資産がなく、短い間に大きく値下がりすることがあります。NISAは使えません。税金は2028年ごろから約20%になる見込みで計算しています（今の制度では、ほかの所得と合わせて最大約55%）",
+      "note1y": "価格の裏付けとなる資産がなく、短い間に大きく値下がりすることがあります。NISAは使えません。税率は20.315%で計算していますが、今の制度では、ほかの所得と合わせて最大約55%になり、手取りはこれより少なくなることがあります",
+      "basis": "海外の大手運用会社が2026年10月に初めて出した10年推計（年複利10%・標準偏差55%・米ドル建て）。円とドルの為替の動きと売買の手数料は入れていません。国や公的機関の推計はなく、1社だけの見方で、推計は会社によって大きく違います。税は利益に20.315%（2028年ごろに始まる見込みの分離課税）で計算",
+      "sources": [
+        "crypto",
+        "cryptoOrg",
+        "cryptoRisk",
+        "cryptoTax",
+        "cryptoTaxNow"
+      ]
     }
   ],
   "sources": {
@@ -175,6 +195,31 @@
     "fund": {
       "title": "GPIF 第5期中期目標期間における基本ポートフォリオについて（詳細）",
       "url": "https://www.gpif.go.jp/gpif/15324685gpif/5th_policy_asset_mix_details_jp.pdf",
+      "retrievedAt": "2026-12-28"
+    },
+    "crypto": {
+      "title": "暗号資産の10年推計（複利10%・変動55%）を伝える記事（英語）",
+      "url": "https://www.theblock.co/news/markets/2026-10-20-jpmorgan-bitcoin-10-year-return-forecast-ltcma-421436",
+      "retrievedAt": "2026-12-28"
+    },
+    "cryptoOrg": {
+      "title": "推計を出した運用会社の公式ページ（英語）",
+      "url": "https://am.jpmorgan.com/us/en/asset-management/institutional/insights/portfolio-insights/ltcma/",
+      "retrievedAt": "2026-12-28"
+    },
+    "cryptoRisk": {
+      "title": "金融庁 暗号資産の制度についての資料（価格変動の大きさ）",
+      "url": "https://www.fsa.go.jp/news/r6/sonota/20250410_2/01.pdf",
+      "retrievedAt": "2026-12-28"
+    },
+    "cryptoTax": {
+      "title": "暗号資産の税制見直しの解説（民間の研究所）",
+      "url": "https://www.dir.co.jp/report/research/law-research/tax/20260206_025575.html",
+      "retrievedAt": "2026-12-28"
+    },
+    "cryptoTaxNow": {
+      "title": "国税庁 暗号資産の税務上の取扱い（今の制度）",
+      "url": "https://www.nta.go.jp/publication/pamph/shotoku/kakuteishinkokukankei/kasoutuka/index.htm",
       "retrievedAt": "2026-12-28"
     }
   }
